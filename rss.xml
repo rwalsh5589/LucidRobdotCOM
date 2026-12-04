@@ -6,12 +6,21 @@
   <atom:link href="https://lucidrob.com/rss.xml" rel="self" type="application/rss+xml"/>
   <description>Conspiracies. Hidden history. Signal from the static.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 30 Nov 2026 13:15:45 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 20:29:25 GMT</lastBuildDate>
   <image>
     <url>https://lucidrob.com/og-image.png</url>
     <title>Lucid Rob</title>
     <link>https://lucidrob.com</link>
   </image>
+    <item>
+      <title><![CDATA[Med Bed Conspiracy Explained: The QAnon Miracle Cure Scamming Dying People Out of Thousands]]></title>
+      <link>https://lucidrob.com/blog/medbed-conspiracy-explained</link>
+      <guid isPermaLink="true">https://lucidrob.com/blog/medbed-conspiracy-explained</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Medbeds promise to cure cancer, reverse aging, and regrow limbs. The scammers selling these machines are pocketing thousands off desperate, dying people.]]></description>
+      <enclosure url="https://lucidrob.com/og/medbed-conspiracy-explained.png" type="image/png" length="0"/>
+      <category>health, scam, qanon, politics</category>
+    </item>
     <item>
       <title><![CDATA[They're Not Wrong: Why the GTA6 Conspiracy Theories Are Hitting Closer Than Rockstar Would Like]]></title>
       <link>https://lucidrob.com/blog/gta6-conspiracy-theories</link>
