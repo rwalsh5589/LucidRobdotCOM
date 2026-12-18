@@ -17,10 +17,10 @@ Always use these CLIs to complete tasks. Never ask the user to do something manu
 - Never commit `.env` files — secrets go in `.env` and Vercel environment variables
 - Production branch: `main`
 
-## Publishing a blog post (REQUIRED steps)
-Individual post pages (`/blog/<slug>`) are static files generated from `posts.js`. Editing `posts.js` alone leaves the post URL as a 404. Every new post MUST include a unique `slug` and `tags` field, and after editing `posts.js` you must run:
+## Publishing a blog post
+Vercel runs `node scripts/generate-posts.js` on every deploy (see `vercel.json`), so `blog/<slug>.html`, `sitemap.xml` and `rss.xml` are rebuilt automatically from `posts.js`. The build fails if a post is missing its page or two posts share a slug.
 
-1. `node scripts/generate-posts.js` ... creates `blog/<slug>.html`, updates `sitemap.xml` and `rss.xml`.
-2. Generate the OG image `og/<slug>.png` (1200x630). `scripts/generate-og-images.js` needs `rsvg-convert`; if it is missing, run only the SVG step and render `og-src/<slug>.svg` with Playwright: `chromium.launch()`, viewport 1200x630, `page.goto('file://.../og-src/<slug>.svg')`, `page.screenshot({path:'og/<slug>.png'})`. Optionally add a `THEMES` entry for the slug in `scripts/generate-og-images.js`.
-3. `git add posts.js blog/<slug>.html og/<slug>.png og-src/<slug>.svg sitemap.xml rss.xml` and push.
-4. Verify `https://lucidrob.com/blog/<slug>` returns 200, not just blog.html.
+Every new post needs a unique `slug` and `tags` in `posts.js`. Then:
+1. Run `node scripts/generate-posts.js` locally and commit the generated files too (keeps the repo in sync).
+2. OG image is optional: if `og/<slug>.png` is missing, pages fall back to `/og-image.png`. To make one, render `og-src/<slug>.svg` to 1200x630 PNG with Playwright if `rsvg-convert` is unavailable.
+3. After pushing, verify `https://lucidrob.com/blog/<slug>` returns 200 (not just blog.html).

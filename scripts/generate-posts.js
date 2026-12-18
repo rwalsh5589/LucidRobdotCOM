@@ -117,7 +117,7 @@ const buildPage = (post) => {
   const dateStr = formatDate(post.date);
   const bodyHtml = renderBody(post.body);
   const pageTitle = `${post.title} | Lucid Rob`;
-  const ogImagePath = post.image || `/og/${slug}.png`;
+  const ogImagePath = post.image || (fs.existsSync(path.join(ROOT, 'og', `${slug}.png`)) ? `/og/${slug}.png` : '/og-image.png');
   const ogImage = ogImagePath.startsWith('http') ? ogImagePath : `${SITE_URL}${ogImagePath}`;
   const tags = Array.isArray(post.tags) ? post.tags : [];
   const tagsHtml = tags.length
@@ -318,7 +318,7 @@ const buildRssFeed = (posts) => {
       <guid isPermaLink="true">${SITE_URL}/blog/${p.slug}</guid>
       <pubDate>${new Date(p.date).toUTCString()}</pubDate>
       <description><![CDATA[${p.excerpt}]]></description>
-      <enclosure url="${SITE_URL}/og/${p.slug}.png" type="image/png" length="0"/>
+      <enclosure url="${SITE_URL}${fs.existsSync(path.join(ROOT, 'og', `${p.slug}.png`)) ? `/og/${p.slug}.png` : '/og-image.png'}" type="image/png" length="0"/>
       <category>${(p.tags || []).join(', ')}</category>
     </item>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -390,3 +390,15 @@ fs.writeFileSync(path.join(ROOT, 'robots.txt'), robots, 'utf-8');
 console.log(`  wrote robots.txt`);
 
 console.log(`\nDone. ${written} post pages generated.`);
+
+// Fail the build if any post is missing its page (guards against silent 404s).
+const missing = POSTS.filter((p) => !fs.existsSync(path.join(ROOT, 'blog', `${p.slug}.html`)));
+if (missing.length) {
+  console.error('Missing blog pages: ' + missing.map((p) => p.slug).join(', '));
+  process.exit(1);
+}
+const slugs = POSTS.map((p) => p.slug);
+if (new Set(slugs).size !== slugs.length) {
+  console.error('Duplicate slugs in posts.js');
+  process.exit(1);
+}
