@@ -75,7 +75,8 @@
   <ul id="navMenu">
     <li><a href="#videos">Watch</a></li>
     <li><a href="#merch">Shop</a></li>
-    <li><a href="#read">Read</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#books">Books</a></li>
     <li><a href="#music">Listen</a></li>
     <li><a href="#join">Join</a></li>
     <li><a href="/conspiracybible">The Bible</a></li>
@@ -206,32 +207,30 @@
   </div>
 </section>
 
-<!-- READ (Blog + Books in tabs) -->
-<section id="read">
+<!-- BLOG -->
+<section id="blog">
   <div class="section-wrap">
     <div class="section-header">
       <span class="num">// 04</span>
-      <h2 class="neon-sign sign-notes">Read</h2>
-      <p class="section-desc">Long-form writing and books. Pick your format.</p>
+      <h2 class="neon-sign sign-notes">Blog</h2>
+      <p class="section-desc">Long-form writing. The stories history tried to bury.</p>
     </div>
+    <div class="posts" id="postsList"></div>
+    <div class="blog-view-all">
+      <a class="btn primary" href="blog.html">View All Posts <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
 
-    <div class="read-tabs-wrap">
-      <div class="read-tabs" role="tablist" aria-label="Read content type">
-        <button class="read-tab active" role="tab" aria-selected="true"  data-target="readBlog">Blog</button>
-        <button class="read-tab"        role="tab" aria-selected="false" data-target="readBooks">Books</button>
-      </div>
+<!-- BOOKS -->
+<section id="books">
+  <div class="section-wrap">
+    <div class="section-header">
+      <span class="num">// 05</span>
+      <h2 class="neon-sign sign-books">Books</h2>
+      <p class="section-desc">Long reads. Full rabbit holes.</p>
     </div>
-
-    <div class="read-panel active" id="readBlog" role="tabpanel">
-      <div class="posts" id="postsList"></div>
-      <div class="blog-view-all">
-        <a class="btn primary" href="blog.html">View All Posts <span class="arrow">→</span></a>
-      </div>
-    </div>
-
-    <div class="read-panel" id="readBooks" role="tabpanel">
-      <div class="books-grid" id="booksGrid"></div>
-    </div>
+    <div class="books-grid" id="booksGrid"></div>
   </div>
 </section>
 
@@ -239,7 +238,7 @@
 <section id="conspiracy-bible">
   <div class="section-wrap">
     <div class="section-header">
-      <span class="num">// 05</span>
+      <span class="num">// 06</span>
       <h2 class="neon-sign">The Bible</h2>
       <p class="section-desc">Every rabbit hole, mapped. Every cover-up, documented. Something classified is incoming.</p>
     </div>
@@ -264,7 +263,7 @@
 <section id="iceberg-promo">
   <div class="section-wrap">
     <div class="section-header">
-      <span class="num">// 06</span>
+      <span class="num">// 07</span>
       <h2 class="neon-sign sign-about">The Iceberg</h2>
       <p class="section-desc">Free Conspiracy Theory Iceberg poster. Newsletter subscribers only.</p>
     </div>
@@ -294,7 +293,7 @@
 <section id="music" class="amber-divider">
   <div class="section-wrap">
     <div class="section-header">
-      <span class="num">// 07</span>
+      <span class="num">// 08</span>
       <h2 class="neon-sign sign-listen">Listen<span class="bulb-right"></span></h2>
       <p class="section-desc">Stream Lucid Rob's music on your favorite app.</p>
     </div>
@@ -431,18 +430,6 @@ postsList.innerHTML = POSTS.slice(0, 3).map((p) => {
   const href = `/blog/${p.slug}`;
   return `<a class="post" href="${href}"><div class="post-date">${dt}</div><div><h3>${p.title}</h3><p class="excerpt">${p.excerpt}</p></div><div class="arrow">→</div></a>`;
 }).join('');
-
-// Read tabs
-document.querySelectorAll('.read-tab').forEach((tab) => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.read-tab').forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
-    document.querySelectorAll('.read-panel').forEach((p) => p.classList.remove('active'));
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    const target = document.getElementById(tab.dataset.target);
-    if (target) target.classList.add('active');
-  });
-});
 
 // Newsletter ... shared submit handler for hero + Join section forms
 async function submitNewsletter(form, btn, confirmEl, emailEl) {
