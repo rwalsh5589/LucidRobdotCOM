@@ -344,7 +344,13 @@ function fmtCount(n) {
   return String(n);
 }
 
-// YouTube ... fetch latest videos AND channel statistics in one channels call
+function parseDuration(iso) {
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return 0;
+  return (parseInt(m[1] || 0) * 3600) + (parseInt(m[2] || 0) * 60) + parseInt(m[3] || 0);
+}
+
+// YouTube ... fetch latest long-form videos (Shorts filtered out) and channel statistics
 async function loadYouTube() {
   const grid = document.getElementById('videoGrid');
   const subEl = document.getElementById('ytSubCount');
@@ -361,13 +367,24 @@ async function loadYouTube() {
     if (subs && subEl) subEl.textContent = fmtCount(subs);
     if (!uploads) throw new Error('No uploads playlist');
 
-    const vidRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=3&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
+    const vidRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=15&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
     const vidData = await vidRes.json();
     const items = vidData.items || [];
     if (items.length === 0) { grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL // NO VIDEOS FOUND ]</div>'; return; }
 
-    const main = items[0];
-    const rest = items.slice(1);
+    // Filter out Shorts by fetching durations and dropping anything ≤60s
+    const videoIds = items.map(i => i.snippet.resourceId.videoId).join(',');
+    const detailRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoIds}&key=${CONFIG.YOUTUBE_API_KEY}`);
+    const detailData = await detailRes.json();
+    const durationMap = {};
+    for (const v of (detailData.items || [])) {
+      durationMap[v.id] = parseDuration(v.contentDetails.duration);
+    }
+    const longForm = items.filter(i => (durationMap[i.snippet.resourceId.videoId] ?? 0) > 60);
+    if (longForm.length === 0) { grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL // NO VIDEOS FOUND ]</div>'; return; }
+
+    const main = longForm[0];
+    const rest = longForm.slice(1, 3);
 
     const cardHTML = (item, isMain) => {
       const vid = item.snippet.resourceId.videoId;
