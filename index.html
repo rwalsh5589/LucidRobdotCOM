@@ -375,19 +375,8 @@ async function loadYouTube() {
     const items = vidData.items || [];
     if (items.length === 0) { grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL // NO VIDEOS FOUND ]</div>'; return; }
 
-    // Filter out Shorts by fetching durations and dropping anything ≤60s
-    const videoIds = items.map(i => i.snippet.resourceId.videoId).join(',');
-    const detailRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${videoIds}&key=${CONFIG.YOUTUBE_API_KEY}`);
-    const detailData = await detailRes.json();
-    const durationMap = {};
-    for (const v of (detailData.items || [])) {
-      durationMap[v.id] = parseDuration(v.contentDetails.duration);
-    }
-    const longForm = items.filter(i => (durationMap[i.snippet.resourceId.videoId] ?? 0) > 60);
-    if (longForm.length === 0) { grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL // NO VIDEOS FOUND ]</div>'; return; }
-
-    const main = longForm[0];
-    const rest = longForm.slice(1, 3);
+    const main = items[0];
+    const rest = items.slice(1, 3);
 
     const cardHTML = (item, isMain) => {
       const vid = item.snippet.resourceId.videoId;
