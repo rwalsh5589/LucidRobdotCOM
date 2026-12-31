@@ -2597,3 +2597,46 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
   .band-track, .breaking-track { animation: none; }
   .bg-glow, .hero-logo { animation: none; }
 }
+
+/* ---- LOGO DRIP ANIMATION ---- */
+.hero-logo-wrap {
+  position: relative;
+  align-self: center;
+  display: inline-block;
+  overflow: visible;
+}
+/* hero-logo keeps its own filter + bob from earlier rules */
+
+.hero-drips {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -2px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero-drip {
+  position: absolute;
+  bottom: 0;
+  background: var(--gold);
+  border-radius: 50% 50% 50% 50% / 10% 10% 90% 90%;
+  transform: scaleY(0);
+  transform-origin: top center;
+  filter: drop-shadow(0 0 6px rgba(255,210,74,0.6));
+}
+.hero-drip:nth-child(1) { left: 12%; width: 9px;  height: 30px; animation: drip-fall 3.0s ease-in 0.0s infinite; }
+.hero-drip:nth-child(2) { left: 27%; width: 7px;  height: 22px; animation: drip-fall 2.6s ease-in 0.9s infinite; }
+.hero-drip:nth-child(3) { left: 50%; width: 12px; height: 38px; animation: drip-fall 3.5s ease-in 0.4s infinite; }
+.hero-drip:nth-child(4) { left: 67%; width: 8px;  height: 26px; animation: drip-fall 2.9s ease-in 1.6s infinite; }
+.hero-drip:nth-child(5) { left: 82%; width: 6px;  height: 18px; animation: drip-fall 2.4s ease-in 2.2s infinite; }
+
+@keyframes drip-fall {
+  0%   { transform: scaleY(0);   opacity: 1; }
+  45%  { transform: scaleY(0.6); opacity: 1; }
+  72%  { transform: scaleY(1);   opacity: 1; }
+  88%  { transform: scaleY(1) translateY(12px); opacity: 0.9; }
+  100% { transform: scaleY(1) translateY(28px); opacity: 0; }
+}
+
+/* ---- HERO SUB centered ---- */
+.hero-sub { text-align: center; align-self: center; }
