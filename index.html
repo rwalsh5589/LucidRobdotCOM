@@ -89,7 +89,7 @@
   </a>
   <button class="nav-toggle" aria-label="menu">MENU</button>
   <ul id="navMenu">
-    <li><a href="#videos">Watch</a></li>
+    <li><a href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">Watch</a></li>
     <li><a href="#merch">Shop</a></li>
     <li><a href="#blog">Blog</a></li>
     <li><a href="#books">Books</a></li>
@@ -171,36 +171,6 @@
     </div>
   </div>
 </header>
-
-<!-- VIDEOS -->
-<section id="videos">
-  <div class="section-wrap">
-    <div class="section-header ed-header">
-      <div class="ed-num">01</div>
-      <div class="ed-title-row">
-        <h2 class="ed-h2">Watch</h2>
-        <p class="section-desc">Latest uploads, straight from the feed.</p>
-      </div>
-    </div>
-    <div class="video-grid" id="videoGrid">
-      <div class="video-placeholder">[ LOADING FEED // PLEASE WAIT ]</div>
-    </div>
-  </div>
-</section>
-
-<!-- DIVIDER -->
-<div class="band-divider gold-band" aria-hidden="true">
-  <div class="band-track">
-    <span>HISTORY UNCENSORED</span><b>★</b>
-    <span>QUESTION REALITY</span><b>★</b>
-    <span>STAY LUCID</span><b>★</b>
-    <span>SIGNAL FROM THE STATIC</span><b>★</b>
-    <span>HISTORY UNCENSORED</span><b>★</b>
-    <span>QUESTION REALITY</span><b>★</b>
-    <span>STAY LUCID</span><b>★</b>
-    <span>SIGNAL FROM THE STATIC</span><b>★</b>
-  </div>
-</div>
 
 <!-- MERCH -->
 <section id="merch">
@@ -421,13 +391,12 @@ function fmtCount(n) {
 
 // YouTube
 async function loadYouTube() {
-  const grid        = document.getElementById('videoGrid');
+  const grid        = null;
   const subEl       = document.getElementById('ytSubCount');
   const heroFeature = document.getElementById('heroVideoFeature');
   const heroRecent  = document.getElementById('heroRecent');
 
   if (!CONFIG.YOUTUBE_API_KEY || CONFIG.YOUTUBE_API_KEY.includes('YOUR_')) {
-    grid.innerHTML = '<div class="video-placeholder">[ CONFIG // ADD YOUTUBE_API_KEY ]</div>';
     return;
   }
   try {
@@ -439,13 +408,12 @@ async function loadYouTube() {
     if (subs && subEl) subEl.textContent = fmtCount(subs);
     if (!uploads) throw new Error('No uploads playlist');
 
-    const vidRes  = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=15&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
+    const vidRes  = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=5&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
     const vidData = await vidRes.json();
     const items   = vidData.items || [];
-    if (!items.length) { grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL ]</div>'; return; }
+    if (!items.length) return;
 
     const thumb = (item) => item.snippet.thumbnails?.maxres?.url || item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url;
-    const date  = (item) => new Date(item.snippet.publishedAt).toISOString().slice(0,10).replace(/-/g,'.');
 
     // Hero: latest video big + 2 recent thumbnails
     const heroMain = items[0];
@@ -471,25 +439,6 @@ async function loadYouTube() {
         </a>`;
       }).join('');
     }
-
-    // Main video grid: next 3 after hero
-    const main = items[1];
-    const rest  = items.slice(2, 4);
-    const cardHTML = (item, isMain) => {
-      const vid = item.snippet.resourceId.videoId;
-      return `
-        <a class="video-card ${isMain ? 'main' : ''}" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">
-          <div class="video-thumb-wrap">
-            <img class="video-thumb" src="${thumb(item)}" alt="${item.snippet.title}" loading="lazy">
-            <div class="play-btn">▶</div>
-          </div>
-          <div class="video-info">
-            <div class="video-meta"><span class="dot">●</span><span>${isMain ? 'LATEST' : 'RECENT'}</span><span>/</span><span>${date(item)}</span></div>
-            <h3>${item.snippet.title}</h3>
-          </div>
-        </a>`;
-    };
-    grid.innerHTML = `${cardHTML(main, true)}<div class="video-side">${rest.map(r => cardHTML(r, false)).join('')}</div>`;
 
   } catch (err) {
     console.error(err);
