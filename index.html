@@ -24,6 +24,7 @@
     YOUTUBE_CHANNEL_ID: "UCO9GsAnlLJquoX2gnK_9pzw",
     NEWSLETTER_ACTION: "https://your-newsletter-provider.com/subscribe",
     DISCORD_URL: "https://discord.gg/MRQRbwyu7T",
+    PATREON_URL: "https://www.patreon.com/c/LucidRob",
     SOCIALS: {
       youtube:   "https://www.youtube.com/@LucidRobYT",
       instagram: "https://www.instagram.com/lucid.rob/",
@@ -89,7 +90,7 @@
   </a>
   <button class="nav-toggle" aria-label="menu">MENU</button>
   <ul id="navMenu">
-    <li><a href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">Watch</a></li>
+    <li><a href="#videos">Watch</a></li>
     <li><a href="#merch">Shop</a></li>
     <li><a href="#blog">Blog</a></li>
     <li><a href="#books">Books</a></li>
@@ -145,6 +146,10 @@
         <span class="broadcast-label">NOW BROADCASTING</span>
         <span class="broadcast-ch">CH. 01</span>
       </div>
+      <div class="hero-video-subhead">
+        <p class="hero-video-eyebrow">My newest video is live on YouTube.</p>
+        <a class="hero-video-yt-link" href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">Watch on YouTube <span class="arrow">→</span></a>
+      </div>
       <div class="hero-video-wrap" id="heroVideoFeature">
         <div class="hero-video-loading">[ LOADING FEED // PLEASE WAIT ]</div>
       </div>
@@ -176,7 +181,7 @@
 <section id="merch">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">02</div>
+      <div class="ed-num">01</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">Shop</h2>
         <p class="section-desc">Gear that won't make you look like everyone else.</p>
@@ -195,6 +200,50 @@
     </a>
   </div>
 </section>
+
+<!-- DIVIDER -->
+<div class="band-divider gold-band" aria-hidden="true">
+  <div class="band-track">
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-wrap">
+    <div class="section-header ed-header">
+      <div class="ed-num">02</div>
+      <div class="ed-title-row">
+        <h2 class="ed-h2">Watch</h2>
+        <p class="section-desc">More from the feed. No shorts, no filler.</p>
+      </div>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <div class="video-placeholder">[ LOADING FEED // PLEASE WAIT ]</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="band-divider gold-band" aria-hidden="true">
+  <div class="band-track">
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+  </div>
+</div>
 
 <!-- JOIN -->
 <section id="join" class="section-dark">
@@ -226,6 +275,15 @@
         <p>Where the real talk happens. Conspiracy breakdowns, early drops, unfiltered takes, and a community of people who actually want to dig into this stuff. Come say what you really think.</p>
         <a class="btn discord-btn" id="discordLink" target="_blank" rel="noopener">Join Discord <span class="arrow">→</span></a>
       </div>
+      <div class="join-col patreon">
+        <span class="tag">// PATREON</span>
+        <div class="discord-logo-wrap">
+          <svg viewBox="0 0 24 24" class="discord-logo" style="fill:var(--gold)"><path d="M14.82 2.41C10.56 2.41 7.1 5.87 7.1 10.14c0 4.26 3.46 7.73 7.72 7.73 4.26 0 7.72-3.47 7.72-7.73 0-4.27-3.46-7.73-7.72-7.73zM2.18 21.59h3.46V2.41H2.18v19.18z"/></svg>
+        </div>
+        <h3>Support the signal.</h3>
+        <p>Get exclusive content, early access to new videos, behind-the-scenes footage, and direct access to me. Join the inner circle keeping independent conspiracy research alive.</p>
+        <a class="btn patreon-btn" id="patreonLink" href="https://www.patreon.com/c/LucidRob" target="_blank" rel="noopener">Join Patreon <span class="arrow">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -244,11 +302,88 @@
   </div>
 </div>
 
+<!-- SOCIALS -->
+<section id="socials">
+  <div class="section-wrap">
+    <div class="section-header ed-header">
+      <div class="ed-num">04</div>
+      <div class="ed-title-row">
+        <h2 class="ed-h2">Follow</h2>
+        <p class="section-desc">Find the signal everywhere I transmit.</p>
+      </div>
+    </div>
+    <div class="socials-cards-grid">
+      <a class="social-platform-card" href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">YouTube</span>
+          <span class="spc-handle">@LucidRobYT</span>
+        </div>
+        <span class="spc-action">Subscribe →</span>
+      </a>
+      <a class="social-platform-card" href="https://www.instagram.com/lucid.rob/" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">Instagram</span>
+          <span class="spc-handle">@lucid.rob</span>
+        </div>
+        <span class="spc-action">Follow →</span>
+      </a>
+      <a class="social-platform-card" href="https://x.com/LucidRob" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">X / Twitter</span>
+          <span class="spc-handle">@LucidRob</span>
+        </div>
+        <span class="spc-action">Follow →</span>
+      </a>
+      <a class="social-platform-card" href="https://www.tiktok.com/@lucidrob" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">TikTok</span>
+          <span class="spc-handle">@lucidrob</span>
+        </div>
+        <span class="spc-action">Follow →</span>
+      </a>
+      <a class="social-platform-card" href="https://www.patreon.com/c/LucidRob" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M14.82 2.41C10.56 2.41 7.1 5.87 7.1 10.14c0 4.26 3.46 7.73 7.72 7.73 4.26 0 7.72-3.47 7.72-7.73 0-4.27-3.46-7.73-7.72-7.73zM2.18 21.59h3.46V2.41H2.18v19.18z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">Patreon</span>
+          <span class="spc-handle">LucidRob</span>
+        </div>
+        <span class="spc-action">Support →</span>
+      </a>
+      <a class="social-platform-card" href="https://open.spotify.com/artist/07iLeTUj3tGkdR1yzC6Tou" target="_blank" rel="noopener">
+        <div class="spc-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.42 1.56-.299.421-1.02.599-1.559.3z"/></svg></div>
+        <div class="spc-info">
+          <span class="spc-name">Spotify</span>
+          <span class="spc-handle">LucidFurr</span>
+        </div>
+        <span class="spc-action">Stream →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="band-divider gold-band" aria-hidden="true">
+  <div class="band-track">
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+    <span>HISTORY UNCENSORED</span><b>★</b>
+    <span>QUESTION REALITY</span><b>★</b>
+    <span>STAY LUCID</span><b>★</b>
+    <span>SIGNAL FROM THE STATIC</span><b>★</b>
+  </div>
+</div>
+
 <!-- BLOG -->
 <section id="blog">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">04</div>
+      <div class="ed-num">05</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">Blog</h2>
         <p class="section-desc">Long-form writing. The stories history tried to bury.</p>
@@ -265,7 +400,7 @@
 <section id="books">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">05</div>
+      <div class="ed-num">06</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">Books</h2>
         <p class="section-desc">Long reads. Full rabbit holes.</p>
@@ -293,7 +428,7 @@
 <section id="conspiracy-bible">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">06</div>
+      <div class="ed-num">07</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">The Bible</h2>
         <p class="section-desc">Every rabbit hole, mapped. Every cover-up, documented.</p>
@@ -320,7 +455,7 @@
 <section id="iceberg-promo" class="section-dark">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">07</div>
+      <div class="ed-num">08</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">The Iceberg</h2>
         <p class="section-desc">Free Conspiracy Theory Iceberg poster. Newsletter subscribers only.</p>
@@ -350,7 +485,7 @@
 <section id="music">
   <div class="section-wrap">
     <div class="section-header ed-header">
-      <div class="ed-num">08</div>
+      <div class="ed-num">09</div>
       <div class="ed-title-row">
         <h2 class="ed-h2">Listen</h2>
         <p class="section-desc">Stream Lucid Rob's music on your favorite app.</p>
@@ -389,14 +524,22 @@ function fmtCount(n) {
   return String(n);
 }
 
+// Parse ISO 8601 duration to seconds (for Shorts filtering)
+function parseDuration(iso) {
+  const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!m) return 0;
+  return (parseInt(m[1]||0)*3600) + (parseInt(m[2]||0)*60) + parseInt(m[3]||0);
+}
+
 // YouTube
 async function loadYouTube() {
-  const grid        = null;
+  const grid        = document.getElementById('videoGrid');
   const subEl       = document.getElementById('ytSubCount');
   const heroFeature = document.getElementById('heroVideoFeature');
   const heroRecent  = document.getElementById('heroRecent');
 
   if (!CONFIG.YOUTUBE_API_KEY || CONFIG.YOUTUBE_API_KEY.includes('YOUR_')) {
+    if (grid) grid.innerHTML = '<div class="video-placeholder">[ CONFIG // ADD YOUTUBE_API_KEY ]</div>';
     return;
   }
   try {
@@ -408,18 +551,28 @@ async function loadYouTube() {
     if (subs && subEl) subEl.textContent = fmtCount(subs);
     if (!uploads) throw new Error('No uploads playlist');
 
-    const vidRes  = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=5&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
+    // Fetch recent playlist items
+    const vidRes  = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=20&playlistId=${uploads}&key=${CONFIG.YOUTUBE_API_KEY}`);
     const vidData = await vidRes.json();
     const items   = vidData.items || [];
-    if (!items.length) return;
+    if (!items.length) { if (grid) grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL ]</div>'; return; }
+
+    // Batch-fetch durations to filter out Shorts (< 62 seconds)
+    const ids = items.map(i => i.snippet.resourceId.videoId).join(',');
+    const detRes  = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${CONFIG.YOUTUBE_API_KEY}`);
+    const detData = await detRes.json();
+    const durationMap = {};
+    (detData.items||[]).forEach(v => { durationMap[v.id] = parseDuration(v.contentDetails.duration); });
+
+    const longForm = items.filter(i => (durationMap[i.snippet.resourceId.videoId] || 999) >= 62);
+    if (!longForm.length) { if (grid) grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL ]</div>'; return; }
 
     const thumb = (item) => item.snippet.thumbnails?.maxres?.url || item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url;
+    const date  = (item) => new Date(item.snippet.publishedAt).toISOString().slice(0,10).replace(/-/g,'.');
 
-    // Hero: latest video big + 2 recent thumbnails
-    const heroMain = items[0];
-    const heroSide = items.slice(1, 3);
+    // Hero: latest long-form video only
+    const heroMain = longForm[0];
     const heroVid  = heroMain.snippet.resourceId.videoId;
-
     if (heroFeature) {
       heroFeature.innerHTML = `
         <a class="hero-video-card" href="https://www.youtube.com/watch?v=${heroVid}" target="_blank" rel="noopener">
@@ -431,13 +584,35 @@ async function loadYouTube() {
         </a>`;
     }
     if (heroRecent) {
-      heroRecent.innerHTML = heroSide.map(item => {
+      heroRecent.innerHTML = longForm.slice(1,3).map(item => {
         const vid = item.snippet.resourceId.videoId;
         return `<a class="hero-recent-card" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">
           <img src="${thumb(item)}" alt="${item.snippet.title}" />
           <span>${item.snippet.title}</span>
         </a>`;
       }).join('');
+    }
+
+    // Video section grid: next 3 long-form after hero
+    if (grid) {
+      const main = longForm[1];
+      const rest = longForm.slice(2, 4);
+      if (!main) { grid.innerHTML = '<div class="video-placeholder">[ NO RECENT UPLOADS ]</div>'; return; }
+      const cardHTML = (item, isMain) => {
+        const vid = item.snippet.resourceId.videoId;
+        return `
+          <a class="video-card ${isMain?'main':''}" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">
+            <div class="video-thumb-wrap">
+              <img class="video-thumb" src="${thumb(item)}" alt="${item.snippet.title}" loading="lazy">
+              <div class="play-btn">▶</div>
+            </div>
+            <div class="video-info">
+              <div class="video-meta"><span class="dot">●</span><span>${isMain?'LATEST':'RECENT'}</span><span>/</span><span>${date(item)}</span></div>
+              <h3>${item.snippet.title}</h3>
+            </div>
+          </a>`;
+      };
+      grid.innerHTML = `${cardHTML(main,true)}<div class="video-side">${rest.map(r=>cardHTML(r,false)).join('')}</div>`;
     }
 
   } catch (err) {
