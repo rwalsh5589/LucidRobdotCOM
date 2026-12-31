@@ -2323,9 +2323,12 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
 .hero-right {
   display: flex;
   flex-direction: column;
-  padding: 48px 48px 48px 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 52px;
   gap: 16px;
   background: rgba(0,0,0,0.25);
+  text-align: center;
 }
 
 .hero-broadcast-bar {
@@ -2349,7 +2352,7 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
 }
 .broadcast-ch { margin-left: auto; color: var(--gold); }
 
-.hero-video-wrap { flex: 1; min-height: 0; }
+.hero-video-wrap { width: 100%; max-width: 560px; }
 .hero-video-loading {
   display: flex;
   align-items: center;
@@ -2458,7 +2461,7 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
 }
 .ed-num {
   font-family: 'Lilita One', sans-serif;
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: clamp(24px, 3.5vw, 44px);
   color: transparent;
   -webkit-text-stroke: 2px rgba(255,210,74,0.25);
   line-height: 0.85;
@@ -2470,7 +2473,7 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
 .ed-title-row { flex: 1; }
 .ed-h2 {
   font-family: 'Lilita One', sans-serif;
-  font-size: clamp(28px, 4vw, 56px);
+  font-size: clamp(20px, 2.8vw, 38px);
   color: var(--gold);
   -webkit-text-stroke: 1.5px var(--ink);
   text-shadow: 3px 3px 0 var(--ink);
@@ -2553,8 +2556,8 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
   .hero-broadcast-bar { font-size: 10px; }
 
   .ed-header { gap: 14px; padding-bottom: 18px; margin-bottom: 32px; flex-wrap: wrap; }
-  .ed-num { font-size: clamp(28px, 9vw, 48px); }
-  .ed-h2  { font-size: clamp(22px, 7vw, 40px); -webkit-text-stroke-width: 1px; text-shadow: 2px 2px 0 var(--ink); }
+  .ed-num { font-size: clamp(18px, 6vw, 30px); }
+  .ed-h2  { font-size: clamp(16px, 5vw, 26px); -webkit-text-stroke-width: 1px; text-shadow: 2px 2px 0 var(--ink); }
   .ed-header .section-desc { font-size: 14px; }
 
   section { padding: 48px 16px 40px; }
@@ -2656,11 +2659,14 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
 .hero-video-subhead {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 12px 20px;
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255,210,74,0.2);
+  width: 100%;
+  max-width: 560px;
 }
 .hero-video-eyebrow {
   font-family: 'Space Grotesk', sans-serif;
@@ -2669,8 +2675,6 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
   text-transform: uppercase;
   color: rgba(255,255,255,0.5);
   margin: 0;
-  flex: 1;
-  min-width: 140px;
 }
 .hero-video-yt-link {
   flex-shrink: 0;
