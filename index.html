@@ -549,14 +549,20 @@ async function loadYouTube() {
     const items   = vidData.items || [];
     if (!items.length) { if (grid) grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL ]</div>'; return; }
 
-    // Batch-fetch durations to filter out Shorts (< 62 seconds)
-    const ids = items.map(i => i.snippet.resourceId.videoId).join(',');
-    const detRes  = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${CONFIG.YOUTUBE_API_KEY}`);
-    const detData = await detRes.json();
-    const durationMap = {};
-    (detData.items||[]).forEach(v => { durationMap[v.id] = parseDuration(v.contentDetails.duration); });
+    // Try to filter Shorts — fall back to all videos if the duration call fails
+    let longForm = items;
+    try {
+      const ids     = items.map(i => i.snippet.resourceId.videoId).join(',');
+      const detRes  = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id=${ids}&key=${CONFIG.YOUTUBE_API_KEY}`);
+      if (detRes.ok) {
+        const detData = await detRes.json();
+        const durationMap = {};
+        (detData.items||[]).forEach(v => { durationMap[v.id] = parseDuration(v.contentDetails.duration); });
+        const filtered = items.filter(i => (durationMap[i.snippet.resourceId.videoId] || 999) >= 62);
+        if (filtered.length) longForm = filtered;
+      }
+    } catch {}
 
-    const longForm = items.filter(i => (durationMap[i.snippet.resourceId.videoId] || 999) >= 62);
     if (!longForm.length) { if (grid) grid.innerHTML = '<div class="video-placeholder">[ NO SIGNAL ]</div>'; return; }
 
     const thumb = (item) => item.snippet.thumbnails?.maxres?.url || item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url;

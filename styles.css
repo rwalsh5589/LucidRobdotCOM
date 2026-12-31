@@ -491,6 +491,9 @@ section {
   padding: 100px 32px 80px;
   position: relative;
 }
+section + section {
+  border-top: 1px solid rgba(255,210,74,0.15);
+}
 section::before, section.amber-divider::before, section.violet-divider::before, section:nth-of-type(even)::before {
   display: none;
 }
@@ -2164,7 +2167,6 @@ body.scrolled .cosmos-shapes { opacity: 0.4; transition: opacity 0.6s ease; }
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  text-align: left;
   position: relative;
   overflow: hidden;
 }
