@@ -148,7 +148,7 @@
       </div>
       <div class="hero-video-subhead">
         <p class="hero-video-eyebrow">My newest video is live on YouTube.</p>
-        <a class="hero-video-yt-link" href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">Watch on YouTube <span class="arrow">→</span></a>
+        <a class="hero-video-yt-link" id="heroYtLink" href="https://www.youtube.com/@LucidRobYT" target="_blank" rel="noopener">Watch on YouTube <span class="arrow">→</span></a>
       </div>
       <div class="hero-video-wrap" id="heroVideoFeature">
         <div class="hero-video-loading">[ LOADING FEED // PLEASE WAIT ]</div>
@@ -573,6 +573,8 @@ async function loadYouTube() {
     // Hero: latest long-form video only
     const heroMain = longForm[0];
     const heroVid  = heroMain.snippet.resourceId.videoId;
+    const ytLink   = document.getElementById('heroYtLink');
+    if (ytLink) ytLink.href = `https://www.youtube.com/watch?v=${heroVid}`;
     if (heroFeature) {
       heroFeature.innerHTML = `
         <a class="hero-video-card" href="https://www.youtube.com/watch?v=${heroVid}" target="_blank" rel="noopener">
